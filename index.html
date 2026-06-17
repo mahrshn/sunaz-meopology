@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meowpology For Sunaz 🌞</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#ffd6e7,#ffeef5,#fff7fa);
+overflow:hidden;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+}
+
+.container{
+padding:20px;
+max-width:700px;
+}
+
+.cat{
+font-size:110px;
+animation:bounce 2s infinite;
+}
+
+@keyframes bounce{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-15px);}
+}
+
+h1{
+color:#ff4d88;
+margin-bottom:15px;
+}
+
+.subtitle{
+font-size:18px;
+color:#666;
+margin-bottom:30px;
+}
+
+button{
+border:none;
+padding:15px 35px;
+font-size:18px;
+border-radius:999px;
+cursor:pointer;
+transition:.3s;
+}
+
+#yesBtn{
+background:#ff5f96;
+color:white;
+margin-right:10px;
+}
+
+#yesBtn:hover{
+transform:scale(1.1);
+}
+
+#noBtn{
+position:fixed;
+background:white;
+color:#ff5f96;
+left:58%;
+top:58%;
+}
+
+#success{
+display:none;
+animation:fadeIn 1s ease;
+}
+
+@keyframes fadeIn{
+from{
+opacity:0;
+transform:translateY(30px);
+}
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+.flowerCat{
+font-size:140px;
+margin-bottom:20px;
+}
+
+.letter{
+background:white;
+padding:25px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.1);
+margin-top:20px;
+line-height:1.8;
+color:#444;
+}
+
+.heart{
+position:fixed;
+font-size:25px;
+animation:floatUp 6s linear forwards;
+pointer-events:none;
+}
+
+@keyframes floatUp{
+from{
+transform:translateY(0);
+opacity:1;
+}
+to{
+transform:translateY(-900px);
+opacity:0;
+}
+}
+
+.confetti{
+position:fixed;
+font-size:22px;
+pointer-events:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div id="question">
+
+<div class="cat">🥺🐱</div>
+
+<h1>
+Accept my apology,<br>
+little kitty Sunaz? 🌞
+</h1>
+
+<p class="subtitle">
+Please accept my meowpologize 🐱
+</p>
+
+<button id="yesBtn">
+Yes 💕
+</button>
+
+<button id="noBtn">
+No 🙈
+</button>
+
+</div>
+
+<div id="success">
+
+<div class="flowerCat">
+😺💐
+</div>
+
+<h1>
+YAYYYY! 🎉
+</h1>
+
+<div class="letter">
+
+<h2>Dear Sunaz 🌞</h2>
+
+<br>
+
+<p>
+
+Please accept my meowpologize 🐱
+
+<br><br>
+
+I know blocking you out of anger
+was childish and hurtful.
+
+<br><br>
+
+I can't change that moment,
+but I can admit that I was wrong.
+
+<br><br>
+
+You didn't deserve to be pushed away
+because I couldn't handle my feelings properly.
+
+<br><br>
+
+I'm truly sorry.
+
+<br><br>
+
+Thank you for giving this silly little cat
+a chance to apologize.
+
+🌷💖🐱
+
+<br><br>
+
+— Mahtab
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const noBtn = document.getElementById("noBtn");
+
+const texts = [
+"No 🙈",
+"Are you sure? 🥺",
+"Really? 😿",
+"Please? 🌷",
+"Don't break my heart 💔",
+"Please accept my meowpologize 🐱"
+];
+
+let count = 0;
+
+function moveButton(){
+
+const x =
+Math.random() *
+(window.innerWidth - 170);
+
+const y =
+Math.random() *
+(window.innerHeight - 80);
+
+noBtn.style.left = x + "px";
+noBtn.style.top = y + "px";
+
+count++;
+
+if(count < texts.length){
+noBtn.innerText = texts[count];
+}
+
+}
+
+noBtn.addEventListener("mouseenter",moveButton);
+noBtn.addEventListener("click",moveButton);
+
+document
+.getElementById("yesBtn")
+.addEventListener("click",()=>{
+
+document
+.getElementById("question")
+.style.display="none";
+
+document
+.getElementById("success")
+.style.display="block";
+
+startConfetti();
+
+setInterval(createHeart,300);
+
+});
+
+function createHeart(){
+
+const heart =
+document.createElement("div");
+
+heart.className="heart";
+
+const emojis = [
+"💖",
+"💕",
+"🌸",
+"🎀",
+"💗"
+];
+
+heart.innerHTML =
+emojis[Math.floor(Math.random()*emojis.length)];
+
+heart.style.left =
+Math.random()*window.innerWidth + "px";
+
+heart.style.bottom="-50px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+
+}
+
+function startConfetti(){
+
+for(let i=0;i<150;i++){
+
+const confetti =
+document.createElement("div");
+
+confetti.className="confetti";
+
+const items = [
+"🎉",
+"✨",
+"🌸",
+"🎀",
+"💖"
+];
+
+confetti.innerHTML =
+items[Math.floor(Math.random()*items.length)];
+
+confetti.style.left =
+Math.random()*window.innerWidth + "px";
+
+confetti.style.top="-50px";
+
+document.body.appendChild(confetti);
+
+const duration =
+2000 + Math.random()*3000;
+
+confetti.animate(
+[
+{
+transform:"translateY(0) rotate(0deg)"
+},
+{
+transform:
+`translateY(${window.innerHeight+300}px) rotate(720deg)`
+}
+],
+{
+duration:duration
+}
+);
+
+setTimeout(()=>{
+confetti.remove();
+},duration);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
